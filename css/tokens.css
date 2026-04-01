@@ -1,0 +1,114 @@
+/* ============================================
+   Eye Guard Extension — Design Tokens
+   CSS Custom Properties (Variables)
+   ============================================ */
+
+:root {
+  /* === Color Palette === */
+  /* Primary — calming teal/blue-green */
+  --color-primary-50: #e6f7f5;
+  --color-primary-100: #b3e8e1;
+  --color-primary-200: #80d9cd;
+  --color-primary-300: #4dcab9;
+  --color-primary-400: #26bfaa;
+  --color-primary-500: #00b49b;
+  --color-primary-600: #009e88;
+  --color-primary-700: #008472;
+  --color-primary-800: #006a5c;
+  --color-primary-900: #004d42;
+
+  /* Neutral — warm grays */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8f9fa;
+  --color-neutral-100: #f1f3f5;
+  --color-neutral-200: #e9ecef;
+  --color-neutral-300: #dee2e6;
+  --color-neutral-400: #ced4da;
+  --color-neutral-500: #adb5bd;
+  --color-neutral-600: #868e96;
+  --color-neutral-700: #495057;
+  --color-neutral-800: #343a40;
+  --color-neutral-900: #212529;
+
+  /* Accent — warm amber for attention */
+  --color-accent-400: #ffc078;
+  --color-accent-500: #ff9f43;
+  --color-accent-600: #f08c00;
+
+  /* Semantic */
+  --color-success: #51cf66;
+  --color-warning: #fcc419;
+  --color-danger: #ff6b6b;
+  --color-info: #339af0;
+
+  /* === Typography === */
+  --font-family-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'Cascadia Code', 'Fira Code', monospace;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 22px;
+  --font-size-3xl: 28px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* === Spacing === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* === Border Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.16);
+  --shadow-overlay: 0 8px 40px rgba(0, 0, 0, 0.25);
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-overlay: 500ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* === Layout — Popup dimensions === */
+  --popup-width: 360px;
+  --popup-min-height: 400px;
+  --popup-max-height: 580px;
+
+  /* === Layout — Options page === */
+  --options-max-width: 640px;
+
+  /* === Layout — Overlay === */
+  --overlay-max-width: 400px;
+  --overlay-padding: var(--space-6);
+
+  /* === Z-Index Scale === */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-overlay: 2147483640;  /* near max for content script overlay */
+  --z-toast: 2147483645;
+}

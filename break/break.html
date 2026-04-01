@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eye Guard — Descanso</title>
+  <link rel="stylesheet" href="break.css">
+</head>
+<body>
+  <div class="break-container" id="break-container">
+    <div class="break-card">
+      <span class="break-icon" id="break-icon"></span>
+      <h1 class="break-title" id="break-title"></h1>
+      <p class="break-message" id="break-message"></p>
+      <p class="break-secondary" id="break-secondary"></p>
+
+      <div class="break-progress-ring">
+        <svg viewBox="0 0 120 120" class="ring-svg">
+          <circle class="ring-bg" cx="60" cy="60" r="52" />
+          <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+        </svg>
+        <span class="break-timer" id="break-timer"></span>
+      </div>
+
+      <p class="break-phrase" id="break-phrase"></p>
+
+      <div class="break-actions">
+        <button class="break-btn break-btn-done" id="btn-done">Listo</button>
+        <button class="break-btn break-btn-snooze" id="btn-snooze">5 min mas</button>
+        <button class="break-btn break-btn-skip" id="btn-skip">Saltar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="break.js" type="module"></script>
+</body>
+</html>

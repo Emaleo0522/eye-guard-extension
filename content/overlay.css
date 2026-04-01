@@ -1,0 +1,257 @@
+/* ============================================
+   Eye Guard — Overlay Styles (Content Script)
+   Injected into web pages via chrome.scripting
+   All classes prefixed with eyeguard- to avoid collisions
+   ============================================ */
+
+.eyeguard-overlay-root {
+  --eg-primary: #00b49b;
+  --eg-primary-dark: #008472;
+  --eg-neutral-0: #ffffff;
+  --eg-neutral-100: #f1f3f5;
+  --eg-neutral-200: #e9ecef;
+  --eg-neutral-600: #868e96;
+  --eg-neutral-700: #495057;
+  --eg-neutral-800: #343a40;
+  --eg-neutral-900: #212529;
+  --eg-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  --eg-radius: 16px;
+  --eg-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  all: initial !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 2147483640 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  font-family: var(--eg-font) !important;
+}
+
+.eyeguard-overlay-root.eyeguard-active {
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+
+/* Normal mode — corner card */
+.eyeguard-overlay-root.eyeguard-mode-normal {
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  padding: 16px !important;
+  background: transparent !important;
+}
+
+/* Strict mode — centered with backdrop */
+.eyeguard-overlay-root.eyeguard-mode-strict {
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+/* Card */
+.eyeguard-card {
+  all: initial !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  background: var(--eg-neutral-0) !important;
+  border-radius: var(--eg-radius) !important;
+  padding: 24px !important;
+  max-width: 400px !important;
+  width: 90% !important;
+  box-shadow: var(--eg-shadow) !important;
+  text-align: center !important;
+  font-family: var(--eg-font) !important;
+  animation: eyeguard-slide-up 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.eyeguard-mode-normal .eyeguard-card {
+  width: auto !important;
+  max-width: 320px !important;
+  padding: 16px 20px !important;
+  animation: eyeguard-slide-down 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+/* Icon */
+.eyeguard-icon {
+  all: initial !important;
+  font-size: 40px !important;
+  margin-bottom: 12px !important;
+  display: block !important;
+  line-height: 1 !important;
+}
+
+.eyeguard-mode-normal .eyeguard-icon {
+  font-size: 28px !important;
+  margin-bottom: 8px !important;
+}
+
+/* Title */
+.eyeguard-title {
+  all: initial !important;
+  display: block !important;
+  font-family: var(--eg-font) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--eg-neutral-900) !important;
+  margin-bottom: 8px !important;
+}
+
+.eyeguard-mode-normal .eyeguard-title {
+  font-size: 15px !important;
+}
+
+/* Message */
+.eyeguard-message {
+  all: initial !important;
+  display: block !important;
+  font-family: var(--eg-font) !important;
+  font-size: 14px !important;
+  color: var(--eg-neutral-600) !important;
+  line-height: 1.5 !important;
+  margin-bottom: 16px !important;
+}
+
+.eyeguard-mode-normal .eyeguard-message {
+  font-size: 13px !important;
+  margin-bottom: 12px !important;
+}
+
+/* Countdown */
+.eyeguard-countdown {
+  all: initial !important;
+  display: block !important;
+  font-family: var(--eg-font) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: var(--eg-primary) !important;
+  margin-bottom: 16px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.eyeguard-mode-normal .eyeguard-countdown {
+  font-size: 22px !important;
+  margin-bottom: 12px !important;
+}
+
+/* Phrase */
+.eyeguard-phrase {
+  all: initial !important;
+  display: block !important;
+  font-family: var(--eg-font) !important;
+  font-size: 13px !important;
+  font-style: italic !important;
+  color: var(--eg-neutral-600) !important;
+  margin-bottom: 16px !important;
+  line-height: 1.5 !important;
+}
+
+/* Actions container */
+.eyeguard-actions {
+  all: initial !important;
+  display: flex !important;
+  gap: 8px !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+}
+
+/* Buttons */
+.eyeguard-btn {
+  all: initial !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 16px !important;
+  font-family: var(--eg-font) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 150ms ease !important;
+  border: 1px solid transparent !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+}
+
+.eyeguard-btn:hover {
+  transform: translateY(-1px) !important;
+}
+
+.eyeguard-btn:active {
+  transform: translateY(0) !important;
+}
+
+.eyeguard-btn-primary {
+  background: var(--eg-primary) !important;
+  color: var(--eg-neutral-0) !important;
+}
+
+.eyeguard-btn-primary:hover {
+  background: var(--eg-primary-dark) !important;
+}
+
+.eyeguard-btn-secondary {
+  background: var(--eg-neutral-100) !important;
+  color: var(--eg-neutral-700) !important;
+  border-color: var(--eg-neutral-200) !important;
+}
+
+.eyeguard-btn-secondary:hover {
+  background: var(--eg-neutral-200) !important;
+}
+
+.eyeguard-btn-ghost {
+  background: transparent !important;
+  color: var(--eg-neutral-600) !important;
+}
+
+.eyeguard-btn-ghost:hover {
+  background: var(--eg-neutral-100) !important;
+}
+
+/* Progress bar */
+.eyeguard-progress-bar {
+  all: initial !important;
+  display: block !important;
+  width: 100% !important;
+  height: 4px !important;
+  background: var(--eg-neutral-200) !important;
+  border-radius: 999px !important;
+  margin-bottom: 16px !important;
+  overflow: hidden !important;
+}
+
+.eyeguard-progress-fill {
+  all: initial !important;
+  display: block !important;
+  height: 100% !important;
+  background: var(--eg-primary) !important;
+  border-radius: 999px !important;
+  transition: width 1s linear !important;
+}
+
+/* Animations */
+@keyframes eyeguard-slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes eyeguard-slide-down {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes eyeguard-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.eyeguard-breathing {
+  animation: eyeguard-breathe 4s ease-in-out infinite !important;
+}

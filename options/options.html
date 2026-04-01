@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/foundation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="options.css">
+  <title>Eye Guard — Configuración</title>
+</head>
+<body class="options-body">
+
+  <header class="options-header">
+    <div class="flex items-center gap-3">
+      <img src="../icons/icon-48.png" alt="" width="32" height="32" style="border-radius:8px">
+      <div>
+        <h1 class="text-xl font-bold">Eye Guard</h1>
+        <p class="text-sm text-muted">Configuración</p>
+      </div>
+    </div>
+    <div id="save-status" class="save-status hidden">Guardado</div>
+  </header>
+
+  <!-- Intervals -->
+  <section class="options-section">
+    <h2 class="section-header">Intervalos de descanso</h2>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Regla 20-20-20</div>
+        <div class="setting-description">Descanso visual cada X minutos</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="range" id="eyeRestInterval" class="range" min="10" max="60" step="5" value="20">
+        <span id="eyeRestInterval-value" class="range-value">20 min</span>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Duración del descanso visual</div>
+        <div class="setting-description">Segundos mirando lejos</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="range" id="eyeRestDuration" class="range" min="10" max="60" step="5" value="20">
+        <span id="eyeRestDuration-value" class="range-value">20 seg</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Pausa corta</div>
+        <div class="setting-description">Levantarte y estirarte cada X minutos</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="range" id="shortBreakInterval" class="range" min="30" max="120" step="15" value="60">
+        <span id="shortBreakInterval-value" class="range-value">60 min</span>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Duración pausa corta</div>
+        <div class="setting-description">Minutos de descanso</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="range" id="shortBreakDuration" class="range" min="1" max="15" step="1" value="5">
+        <span id="shortBreakDuration-value" class="range-value">5 min</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Pausa larga</div>
+        <div class="setting-description">Descanso prolongado cada X minutos</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="range" id="longBreakInterval" class="range" min="60" max="300" step="30" value="180">
+        <span id="longBreakInterval-value" class="range-value">180 min</span>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Duración pausa larga</div>
+        <div class="setting-description">Minutos de descanso largo</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="range" id="longBreakDuration" class="range" min="5" max="30" step="5" value="15">
+        <span id="longBreakDuration-value" class="range-value">15 min</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notifications -->
+  <section class="options-section">
+    <h2 class="section-header">Notificaciones</h2>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Tipo de notificación</div>
+        <div class="setting-description">Cómo te avisamos de los descansos</div>
+      </div>
+      <select id="notificationType" class="select" style="width:auto;min-width:140px">
+        <option value="overlay">Overlay en página</option>
+        <option value="native">Notificación nativa</option>
+        <option value="both">Ambas</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Modo estricto</div>
+        <div class="setting-description">Overlay más visible con fondo oscuro</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="overlayModeStrict">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Sonido</div>
+        <div class="setting-description">Sonido sutil al iniciar un descanso</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="soundEnabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row" id="volume-row">
+      <div>
+        <div class="setting-label">Volumen</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="range" id="soundVolume" class="range" min="0" max="1" step="0.1" value="0.5">
+        <span id="soundVolume-value" class="range-value">50%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="options-section">
+    <h2 class="section-header">Horario activo</h2>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Activar horario</div>
+        <div class="setting-description">Solo funciona dentro del horario configurado</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="scheduleEnabled">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div id="schedule-details" class="hidden">
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Hora de inicio</div>
+        </div>
+        <input type="time" id="scheduleStart" class="input" style="width:auto" value="09:00">
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Hora de fin</div>
+        </div>
+        <input type="time" id="scheduleEnd" class="input" style="width:auto" value="18:00">
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Días activos</div>
+        </div>
+        <div class="day-selector flex gap-1">
+          <button class="day-btn" data-day="0">D</button>
+          <button class="day-btn active" data-day="1">L</button>
+          <button class="day-btn active" data-day="2">M</button>
+          <button class="day-btn active" data-day="3">X</button>
+          <button class="day-btn active" data-day="4">J</button>
+          <button class="day-btn active" data-day="5">V</button>
+          <button class="day-btn" data-day="6">S</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="options-section">
+    <h2 class="section-header">Funciones</h2>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Pausa en fullscreen</div>
+        <div class="setting-description">No interrumpir en videos o presentaciones a pantalla completa</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="fullscreenPause" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Modo minimalista</div>
+        <div class="setting-description">Interfaz simplificada con menos información</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="minimalistMode">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="options-section" id="stats-section">
+    <!-- Rendered by stats.js -->
+  </section>
+
+  <!-- Reset -->
+  <section class="options-section">
+    <button id="btn-reset" class="btn btn-secondary" style="width:100%">
+      Restaurar valores por defecto
+    </button>
+    <p class="text-xs text-muted text-center mt-2">Eye Guard v1.0.0</p>
+  </section>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

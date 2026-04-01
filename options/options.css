@@ -1,0 +1,98 @@
+/* Eye Guard — Options Page Styles */
+
+.options-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.save-status {
+  font-size: var(--font-size-xs);
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-1) var(--space-3);
+  background: rgba(81, 207, 102, 0.1);
+  border-radius: var(--radius-full);
+  transition: opacity var(--transition-base);
+}
+
+.options-section {
+  margin-bottom: var(--space-8);
+}
+
+.range-value {
+  min-width: 60px;
+  text-align: right;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Day selector buttons */
+.day-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-0);
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-family-base);
+}
+
+.day-btn:hover {
+  border-color: var(--color-primary-400);
+  color: var(--color-primary-500);
+}
+
+.day-btn.active {
+  background: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: var(--color-neutral-0);
+}
+
+/* Stats breakdown */
+.breakdown-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-50);
+}
+
+.breakdown-item:hover {
+  background: var(--color-neutral-100);
+}
+
+.breakdown-icon {
+  font-size: 16px;
+}
+
+.breakdown-item .text-sm:last-child {
+  margin-left: auto;
+}
+
+.chart-wrapper {
+  margin-bottom: var(--space-2);
+}
+
+.stats-summary .card {
+  padding: var(--space-3);
+}

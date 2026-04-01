@@ -1,0 +1,194 @@
+/* Eye Guard — Break Page (Full Screen) */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --eg-primary: #00b49b;
+  --eg-primary-dark: #008472;
+  --eg-primary-light: #b3e8e1;
+  --eg-white: #ffffff;
+  --eg-gray-100: #f1f3f5;
+  --eg-gray-500: #adb5bd;
+  --eg-gray-600: #868e96;
+  --eg-gray-700: #495057;
+  --eg-gray-900: #212529;
+  --eg-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--eg-font);
+  background: linear-gradient(135deg, #0a1a2e 0%, #1a2a3e 30%, #0d2137 70%, #091520 100%);
+  color: var(--eg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.break-container {
+  text-align: center;
+  padding: 32px;
+  width: 100%;
+  max-width: 520px;
+  animation: fadeIn 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.break-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.break-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.break-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.break-message {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.break-secondary {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 32px;
+}
+
+/* Progress Ring */
+.break-progress-ring {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 24px;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 6;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--eg-primary);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.break-timer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+
+.break-phrase {
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 32px;
+  line-height: 1.5;
+  max-width: 360px;
+}
+
+/* Action buttons */
+.break-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.break-btn {
+  padding: 12px 28px;
+  font-family: var(--eg-font);
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 200ms ease;
+  letter-spacing: 0.2px;
+}
+
+.break-btn:hover {
+  transform: translateY(-2px);
+}
+
+.break-btn:active {
+  transform: translateY(0);
+}
+
+.break-btn-done {
+  background: var(--eg-primary);
+  color: var(--eg-white);
+  box-shadow: 0 4px 16px rgba(0, 180, 155, 0.3);
+}
+
+.break-btn-done:hover {
+  background: var(--eg-primary-dark);
+  box-shadow: 0 6px 24px rgba(0, 180, 155, 0.4);
+}
+
+.break-btn-snooze {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.break-btn-snooze:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.break-btn-skip {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.break-btn-skip:hover {
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}

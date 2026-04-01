@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/foundation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="popup.css">
+  <title>Eye Guard</title>
+</head>
+<body class="popup-body">
+
+  <!-- Header -->
+  <header class="popup-header">
+    <div class="flex items-center gap-2">
+      <img src="../icons/icon-48.png" alt="" width="24" height="24" class="popup-logo">
+      <h1 class="text-md font-semibold">Eye Guard</h1>
+    </div>
+    <div class="flex items-center gap-1">
+      <button id="btn-settings" class="btn-icon" title="Configuración" aria-label="Abrir configuración">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Status card -->
+  <section id="status-card" class="status-card">
+    <div id="status-icon" class="status-icon-large">👁️</div>
+    <div id="countdown" class="countdown">--:--</div>
+    <div id="status-label" class="status-label">Cargando...</div>
+    <div id="break-label" class="break-type-label hidden"></div>
+  </section>
+
+  <!-- Controls -->
+  <section class="popup-controls">
+    <button id="btn-toggle" class="btn btn-primary btn-lg" style="width:100%">
+      <span id="btn-toggle-text">Pausar</span>
+    </button>
+    <div class="flex gap-2 mt-2">
+      <button id="btn-strict" class="btn btn-secondary flex-1">
+        <span id="strict-indicator" class="strict-dot"></span>
+        Modo estricto
+      </button>
+      <button id="btn-skip" class="btn btn-ghost flex-1" disabled>Saltar</button>
+    </div>
+  </section>
+
+  <!-- Quick stats -->
+  <section class="popup-stats">
+    <div class="stat-item">
+      <div class="stat-value" id="stat-completed">0</div>
+      <div class="stat-label">Completados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-skipped">0</div>
+      <div class="stat-label">Saltados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-streak">0</div>
+      <div class="stat-label">Racha</div>
+    </div>
+  </section>
+
+  <!-- Next breaks preview -->
+  <section class="popup-next">
+    <div class="text-xs text-muted font-medium mb-2">Próximos descansos</div>
+    <div id="next-breaks" class="next-breaks-list">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- Wellness phrase -->
+  <footer class="popup-footer">
+    <p id="wellness-phrase" class="wellness-phrase"></p>
+  </footer>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
